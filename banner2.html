@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fundmyport</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            width: 1500px;
+            height: 500px;
+            background-color: #0a0a0a;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+        
+        .grid-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.08;
+            background-image: 
+                linear-gradient(rgba(0, 230, 118, 0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 230, 118, 0.3) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+        }
+        
+        .chart-container {
+            position: absolute;
+            top: 40px;
+            right: 60px;
+            width: 500px;
+            height: 300px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .title {
+            font-size: 120px;
+            font-weight: 900;
+            color: #00e676;
+            text-transform: lowercase;
+            letter-spacing: -2px;
+            line-height: 1;
+            text-shadow: 0 0 30px rgba(0, 230, 118, 0.4);
+        }
+        
+        .subtext {
+            font-size: 28px;
+            color: #00e676;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+        
+        .findom-copy {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 20px;
+            color: #00e676;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        
+        .ticker {
+            position: absolute;
+            top: 15px;
+            right: 60px;
+            font-size: 14px;
+            color: #00e676;
+            font-weight: 900;
+            font-family: 'Courier New', monospace;
+            opacity: 0.6;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    
+    <div class="container">
+        <svg class="chart-container" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+            <!-- Grid lines -->
+            <line x1="0" y1="250" x2="500" y2="250" stroke="#00e676" stroke-width="1" opacity="0.2"/>
+            <line x1="0" y1="150" x2="500" y2="150" stroke="#00e676" stroke-width="1" opacity="0.1"/>
+            <line x1="0" y1="50" x2="500" y2="50" stroke="#00e676" stroke-width="1" opacity="0.1"/>
+            
+            <!-- Y-axis labels -->
+            <text x="-10" y="255" font-size="12" fill="#00e676" opacity="0.5" text-anchor="end">0</text>
+            <text x="-10" y="155" font-size="12" fill="#00e676" opacity="0.5" text-anchor="end">50K</text>
+            <text x="-10" y="55" font-size="12" fill="#00e676" opacity="0.5" text-anchor="end">100K</text>
+            
+            <!-- Main ascending chart line -->
+            <polyline
+                points="0,250 50,220 100,200 150,170 200,140 250,100 300,60 350,45 400,40 450,35 500,20"
+                fill="none"
+                stroke="#00e676"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                opacity="0.95"
+            />
+            
+            <!-- Glow effect for chart -->
+            <polyline
+                points="0,250 50,220 100,200 150,170 200,140 250,100 300,60 350,45 400,40 450,35 500,20"
+                fill="none"
+                stroke="#00e676"
+                stroke-width="8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                opacity="0.2"
+                filter="blur(2px)"
+            />
+            
+            <!-- End point marker -->
+            <circle cx="500" cy="20" r="6" fill="#00e676" opacity="0.9"/>
+            <circle cx="500" cy="20" r="12" fill="#00e676" opacity="0.2"/>
+        </svg>
+        
+        <div class="ticker">YOUR MONEY → MY GAINS</div>
+        
+        <div class="content">
+            <div class="title">fundmyport</div>
+            <div class="subtext">📈</div>
+        </div>
+        
+        <div class="findom-copy">UR SENDS. MY PORTFOLIO. WATCH IT GROW.</div>
+    </div>
+</body>
+</html>

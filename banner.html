@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { width: 1500px; height: 500px; overflow: hidden; }
+    .banner {
+        width: 1500px;
+        height: 500px;
+        background: #0a0a0a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        font-family: 'Inter', sans-serif;
+    }
+    .glow {
+        position: absolute;
+        top: -100px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(circle, rgba(0, 230, 118, 0.12) 0%, transparent 60%);
+        pointer-events: none;
+    }
+    .grid {
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-image: 
+            linear-gradient(rgba(0, 230, 118, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 230, 118, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+    }
+    .content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+    }
+    .chart-line {
+        position: absolute;
+        bottom: 60px;
+        left: 0;
+        right: 0;
+        height: 200px;
+        z-index: 0;
+    }
+    .chart-line svg {
+        width: 100%;
+        height: 100%;
+    }
+    h1 {
+        font-size: 72px;
+        font-weight: 900;
+        color: #fff;
+        letter-spacing: -3px;
+        margin-bottom: 12px;
+    }
+    h1 span { color: #00e676; }
+    .tagline {
+        font-size: 22px;
+        color: #666;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+    .coins-row {
+        display: flex;
+        gap: 24px;
+        justify-content: center;
+        margin-top: 28px;
+    }
+    .coin-badge {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 18px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 40px;
+    }
+    .coin-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+    }
+    .coin-dot.btc { background: #f7931a; }
+    .coin-dot.eth { background: #627eea; }
+    .coin-dot.sol { background: #9945ff; }
+    .coin-text {
+        font-size: 15px;
+        font-weight: 700;
+        color: #888;
+    }
+    .arrow {
+        position: absolute;
+        right: 120px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 80px;
+        color: #00e676;
+        font-weight: 900;
+        opacity: 0.15;
+    }
+</style>
+</head>
+<body>
+<div class="banner">
+    <div class="glow"></div>
+    <div class="grid"></div>
+    <div class="chart-line">
+        <svg viewBox="0 0 1500 200" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00e676;stop-opacity:0" />
+                    <stop offset="30%" style="stop-color:#00e676;stop-opacity:0.3" />
+                    <stop offset="100%" style="stop-color:#00e676;stop-opacity:0.6" />
+                </linearGradient>
+                <linearGradient id="fillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#00e676;stop-opacity:0.1" />
+                    <stop offset="100%" style="stop-color:#00e676;stop-opacity:0" />
+                </linearGradient>
+            </defs>
+            <path d="M0,180 C100,170 200,160 300,150 C400,140 450,120 550,100 C650,80 700,90 800,70 C900,50 950,60 1050,40 C1150,20 1250,30 1350,10 L1500,5 L1500,200 L0,200 Z" fill="url(#fillGrad)" />
+            <path d="M0,180 C100,170 200,160 300,150 C400,140 450,120 550,100 C650,80 700,90 800,70 C900,50 950,60 1050,40 C1150,20 1250,30 1350,10 L1500,5" fill="none" stroke="url(#lineGrad)" stroke-width="2" />
+        </svg>
+    </div>
+    <div class="content">
+        <h1>fund<span>my</span>port 📈</h1>
+        <div class="tagline">ur money. my gains.</div>
+        <div class="coins-row">
+            <div class="coin-badge"><div class="coin-dot btc"></div><span class="coin-text">BTC</span></div>
+            <div class="coin-badge"><div class="coin-dot eth"></div><span class="coin-text">ETH</span></div>
+            <div class="coin-badge"><div class="coin-dot sol"></div><span class="coin-text">SOL</span></div>
+        </div>
+    </div>
+    <div class="arrow">↗</div>
+</div>
+</body>
+</html>

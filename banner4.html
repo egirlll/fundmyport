@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fundmyport - Portfolio Growth</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            width: 1500px;
+            height: 500px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #111111 100%);
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+        }
+        
+        /* Background pattern */
+        .background-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .bg-symbol {
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.08;
+            font-weight: 900;
+            color: #00e676;
+        }
+        
+        .dollar-1 { top: 10%; left: 5%; transform: rotate(-15deg); }
+        .dollar-2 { top: 60%; left: 10%; transform: rotate(25deg); }
+        .dollar-3 { top: 15%; right: 8%; transform: rotate(-20deg); }
+        .dollar-4 { top: 70%; right: 12%; transform: rotate(10deg); }
+        .coin-1 { top: 35%; left: 15%; transform: rotate(45deg); font-size: 100px; }
+        .coin-2 { top: 50%; right: 20%; transform: rotate(-30deg); font-size: 110px; }
+        
+        /* Main content */
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            padding: 40px;
+        }
+        
+        .branding {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #00e676;
+            text-transform: lowercase;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0, 230, 118, 0.3);
+        }
+        
+        .portfolio-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .portfolio-number {
+            font-size: 92px;
+            font-weight: 900;
+            color: #00e676;
+            line-height: 1;
+            letter-spacing: -3px;
+            text-shadow: 0 0 40px rgba(0, 230, 118, 0.5);
+        }
+        
+        .portfolio-label {
+            font-size: 18px;
+            font-weight: 900;
+            color: #888;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .funded-by {
+            font-size: 20px;
+            color: #00e676;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+        
+        /* Crypto badges */
+        .badges {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+            align-items: center;
+        }
+        
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border: 2px solid #00e676;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #00e676;
+            background: rgba(0, 230, 118, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .badge-icon {
+            font-size: 18px;
+        }
+        
+        /* Accent line */
+        .accent-line {
+            width: 60px;
+            height: 3px;
+            background: #00e676;
+            margin: 20px 0;
+            box-shadow: 0 0 15px rgba(0, 230, 118, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="background-pattern">
+        <div class="bg-symbol dollar-1">$</div>
+        <div class="bg-symbol dollar-2">$</div>
+        <div class="bg-symbol dollar-3">$</div>
+        <div class="bg-symbol dollar-4">$</div>
+        <div class="bg-symbol coin-1">¢</div>
+        <div class="bg-symbol coin-2">◉</div>
+    </div>
+    
+    <div class="container">
+        <div class="branding">fundmyport</div>
+        
+        <div class="accent-line"></div>
+        
+        <div class="portfolio-container">
+            <div class="portfolio-number">$12,847</div>
+            <div class="portfolio-label">Your Money Grows Here</div>
+            <div class="funded-by">funded by u 🤭</div>
+        </div>
+        
+        <div class="accent-line"></div>
+        
+        <div class="badges">
+            <div class="badge">
+                <span class="badge-icon">₿</span>
+                <span>BTC</span>
+            </div>
+            <div class="badge">
+                <span class="badge-icon">Ξ</span>
+                <span>ETH</span>
+            </div>
+            <div class="badge">
+                <span class="badge-icon">◎</span>
+                <span>SOL</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
