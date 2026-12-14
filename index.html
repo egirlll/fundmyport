@@ -129,6 +129,7 @@
         .allocation-bar .btc { background: #f7931a; }
         .allocation-bar .eth { background: #627eea; }
         .allocation-bar .sol { background: #9945ff; }
+        .allocation-bar .ltc { background: #bebebf; }
 
         /* Coin Cards */
         .coins {
@@ -173,6 +174,7 @@
         .coin-icon.btc { background: rgba(247, 147, 26, 0.15); color: #f7931a; }
         .coin-icon.eth { background: rgba(98, 126, 234, 0.15); color: #627eea; }
         .coin-icon.sol { background: rgba(153, 69, 255, 0.15); color: #9945ff; }
+        .coin-icon.ltc { background: rgba(190, 190, 190, 0.15); color: #bebebf; }
 
         .coin-name {
             font-weight: 700;
@@ -255,6 +257,7 @@
         .wallet-label .dot.btc { background: #f7931a; }
         .wallet-label .dot.eth { background: #627eea; }
         .wallet-label .dot.sol { background: #9945ff; }
+        .wallet-label .dot.ltc { background: #bebebf; }
 
         .wallet-addr {
             font-size: 0.7rem;
@@ -390,9 +393,10 @@
         </div>
 
         <div class="allocation-bar" id="allocationBar">
-            <div class="btc" style="width:33%"></div>
-            <div class="eth" style="width:33%"></div>
-            <div class="sol" style="width:34%"></div>
+            <div class="btc" style="width:25%"></div>
+            <div class="eth" style="width:25%"></div>
+            <div class="sol" style="width:25%"></div>
+            <div class="ltc" style="width:25%"></div>
         </div>
 
         <div class="coins">
@@ -437,6 +441,20 @@
                     <div class="coin-balance" id="solBal">0 SOL</div>
                 </div>
             </div>
+
+            <div class="coin-card">
+                <div class="coin-left">
+                    <div class="coin-icon ltc">Ł</div>
+                    <div>
+                        <div class="coin-name">Litecoin</div>
+                        <div class="coin-ticker">LTC</div>
+                    </div>
+                </div>
+                <div class="coin-right">
+                    <div class="coin-usd" id="ltcUsd">$0.00</div>
+                    <div class="coin-balance" id="ltcBal">0 LTC</div>
+                </div>
+            </div>
         </div>
 
         <div class="send-section">
@@ -465,6 +483,14 @@
                 </div>
                 <button class="copy-btn" id="solCopy">COPY</button>
             </div>
+
+            <div class="wallet-row" onclick="copyAddr('ltc')">
+                <div>
+                    <div class="wallet-label"><span class="dot ltc"></span>LTC</div>
+                    <div class="wallet-addr" id="ltcAddr">LgYLbkEdoyatCmi3vhsPDQvpTSRUUBmvwo</div>
+                </div>
+                <button class="copy-btn" id="ltcCopy">COPY</button>
+            </div>
         </div>
 
         <a href="https://throne.com/fundmyport" class="throne-btn" id="throneBtn" target="_blank">Send on Throne 👑</a>
@@ -479,20 +505,22 @@
         const WALLETS = {
             btc: 'bc1qmlgwau22rv9dm0rulhllc433m4e8fp39cuv7ce',
             eth: '0x5519b29042C0Dc778B6066509D37bfb93E425c50',
-            sol: '84HqNK3sSBn1uXFMnsLMBkYKF4Jhi4Pb1Wr5cLdZs3G1'
+            sol: '84HqNK3sSBn1uXFMnsLMBkYKF4Jhi4Pb1Wr5cLdZs3G1',
+            ltc: 'LgYLbkEdoyatCmi3vhsPDQvpTSRUUBmvwo'
         };
 
-        let prices = { bitcoin: 0, ethereum: 0, solana: 0 };
-        let balances = { btc: 0, eth: 0, sol: 0 };
+        let prices = { bitcoin: 0, ethereum: 0, solana: 0, litecoin: 0 };
+        let balances = { btc: 0, eth: 0, sol: 0, ltc: 0 };
 
         // Fetch prices from CoinGecko
         async function fetchPrices() {
             try {
-                const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd');
+                const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,litecoin&vs_currencies=usd');
                 const data = await res.json();
                 prices.bitcoin = data.bitcoin?.usd || 0;
                 prices.ethereum = data.ethereum?.usd || 0;
                 prices.solana = data.solana?.usd || 0;
+                prices.litecoin = data.litecoin?.usd || 0;
             } catch (e) {
                 console.error('Price fetch failed:', e);
             }
@@ -564,11 +592,25 @@
             return n.toFixed(4) + ` ${ticker}`;
         }
 
+        // Fetch LTC balance from Blockstream (litecoin)
+        async function fetchLTC() {
+            try {
+                const res = await fetch(`https://litecoinspace.org/api/address/${WALLETS.ltc}`);
+                const data = await res.json();
+                const funded = data.chain_stats?.funded_txo_sum || 0;
+                const spent = data.chain_stats?.spent_txo_sum || 0;
+                balances.ltc = (funded - spent) / 1e8;
+            } catch (e) {
+                console.error('LTC fetch failed:', e);
+            }
+        }
+
         function updateUI() {
             const btcVal = balances.btc * prices.bitcoin;
             const ethVal = balances.eth * prices.ethereum;
             const solVal = balances.sol * prices.solana;
-            const total = btcVal + ethVal + solVal;
+            const ltcVal = balances.ltc * prices.litecoin;
+            const total = btcVal + ethVal + solVal + ltcVal;
 
             const el = document.getElementById('totalValue');
             el.textContent = formatUSD(total);
@@ -577,10 +619,12 @@
             document.getElementById('btcUsd').textContent = formatUSD(btcVal);
             document.getElementById('ethUsd').textContent = formatUSD(ethVal);
             document.getElementById('solUsd').textContent = formatUSD(solVal);
+            document.getElementById('ltcUsd').textContent = formatUSD(ltcVal);
 
             document.getElementById('btcBal').textContent = formatCrypto(balances.btc, 'BTC');
             document.getElementById('ethBal').textContent = formatCrypto(balances.eth, 'ETH');
             document.getElementById('solBal').textContent = formatCrypto(balances.sol, 'SOL');
+            document.getElementById('ltcBal').textContent = formatCrypto(balances.ltc, 'LTC');
 
             // Update allocation bar
             if (total > 0) {
@@ -588,11 +632,12 @@
                 bar.querySelector('.btc').style.width = (btcVal / total * 100) + '%';
                 bar.querySelector('.eth').style.width = (ethVal / total * 100) + '%';
                 bar.querySelector('.sol').style.width = (solVal / total * 100) + '%';
+                bar.querySelector('.ltc').style.width = (ltcVal / total * 100) + '%';
             }
         }
 
         async function refresh() {
-            await Promise.all([fetchPrices(), fetchBTC(), fetchETH(), fetchSOL()]);
+            await Promise.all([fetchPrices(), fetchBTC(), fetchETH(), fetchSOL(), fetchLTC()]);
             updateUI();
         }
 
