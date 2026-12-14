@@ -462,34 +462,30 @@
 
             <div class="wallet-row" onclick="copyAddr('btc')">
                 <div>
-                    <div class="wallet-label"><span class="dot btc"></span>BTC</div>
-                    <div class="wallet-addr" id="btcAddr">bc1qmlgwau22rv9dm0rulhllc433m4e8fp39cuv7ce</div>
+                    <div class="wallet-label"><span class="dot btc"></span>Bitcoin BTC</div>
+                    <div class="wallet-addr">bc1qmlgwau22rv9dm0rulhllc433m4e8fp39cuv7ce</div>
                 </div>
-                <button class="copy-btn" id="btcCopy">COPY</button>
             </div>
 
             <div class="wallet-row" onclick="copyAddr('eth')">
                 <div>
-                    <div class="wallet-label"><span class="dot eth"></span>ETH</div>
-                    <div class="wallet-addr" id="ethAddr">0x5519b29042C0Dc778B6066509D37bfb93E425c50</div>
+                    <div class="wallet-label"><span class="dot eth"></span>Ethereum ETH</div>
+                    <div class="wallet-addr">0x5519b29042C0Dc778B6066509D37bfb93E425c50</div>
                 </div>
-                <button class="copy-btn" id="ethCopy">COPY</button>
             </div>
 
             <div class="wallet-row" onclick="copyAddr('sol')">
                 <div>
-                    <div class="wallet-label"><span class="dot sol"></span>SOL</div>
-                    <div class="wallet-addr" id="solAddr">84HqNK3sSBn1uXFMnsLMBkYKF4Jhi4Pb1Wr5cLdZs3G1</div>
+                    <div class="wallet-label"><span class="dot sol"></span>Solana SOL</div>
+                    <div class="wallet-addr">84HqNK3sSBn1uXFMnsLMBkYKF4Jhi4Pb1Wr5cLdZs3G1</div>
                 </div>
-                <button class="copy-btn" id="solCopy">COPY</button>
             </div>
 
             <div class="wallet-row" onclick="copyAddr('ltc')">
                 <div>
-                    <div class="wallet-label"><span class="dot ltc"></span>LTC</div>
-                    <div class="wallet-addr" id="ltcAddr">LgYLbkEdoyatCmi3vhsPDQvpTSRUUBmvwo</div>
+                    <div class="wallet-label"><span class="dot ltc"></span>Litecoin LTC</div>
+                    <div class="wallet-addr">LgYLbkEdoyatCmi3vhsPDQvpTSRUUBmvwo</div>
                 </div>
-                <button class="copy-btn" id="ltcCopy">COPY</button>
             </div>
         </div>
 
@@ -644,14 +640,7 @@
         // Copy address
         function copyAddr(coin) {
             navigator.clipboard.writeText(WALLETS[coin]).then(() => {
-                const btn = document.getElementById(coin + 'Copy');
-                btn.textContent = 'COPIED';
-                btn.classList.add('copied');
                 showToast();
-                setTimeout(() => {
-                    btn.textContent = 'COPY';
-                    btn.classList.remove('copied');
-                }, 2000);
             });
         }
 
