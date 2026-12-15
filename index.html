@@ -535,43 +535,62 @@
             }
         }
 
-        // Fetch ETH balance from public RPC
+        // Fetch ETH balance from public RPC (try multiple endpoints)
         async function fetchETH() {
-            try {
-                const res = await fetch('https://eth.llamarpc.com', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        jsonrpc: '2.0',
-                        method: 'eth_getBalance',
-                        params: [WALLETS.eth, 'latest'],
-                        id: 1
-                    })
-                });
-                const data = await res.json();
-                balances.eth = parseInt(data.result, 16) / 1e18;
-            } catch (e) {
-                console.error('ETH fetch failed:', e);
+            const rpcs = [
+                'https://ethereum-rpc.publicnode.com',
+                'https://eth.llamarpc.com',
+                'https://rpc.mevblocker.io'
+            ];
+            for (const rpc of rpcs) {
+                try {
+                    const res = await fetch(rpc, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            jsonrpc: '2.0',
+                            method: 'eth_getBalance',
+                            params: [WALLETS.eth, 'latest'],
+                            id: 1
+                        })
+                    });
+                    const data = await res.json();
+                    if (data.result) {
+                        balances.eth = parseInt(data.result, 16) / 1e18;
+                        return;
+                    }
+                } catch (e) {
+                    console.error('ETH fetch failed on ' + rpc + ':', e);
+                }
             }
         }
 
-        // Fetch SOL balance from public RPC
+        // Fetch SOL balance from public RPC (try multiple endpoints)
         async function fetchSOL() {
-            try {
-                const res = await fetch('https://api.mainnet-beta.solana.com', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        jsonrpc: '2.0',
-                        id: 1,
-                        method: 'getBalance',
-                        params: [WALLETS.sol]
-                    })
-                });
-                const data = await res.json();
-                balances.sol = (data.result?.value || 0) / 1e9;
-            } catch (e) {
-                console.error('SOL fetch failed:', e);
+            const rpcs = [
+                'https://solana-rpc.publicnode.com',
+                'https://api.mainnet-beta.solana.com'
+            ];
+            for (const rpc of rpcs) {
+                try {
+                    const res = await fetch(rpc, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            jsonrpc: '2.0',
+                            id: 1,
+                            method: 'getBalance',
+                            params: [WALLETS.sol]
+                        })
+                    });
+                    const data = await res.json();
+                    if (data.result) {
+                        balances.sol = (data.result.value || 0) / 1e9;
+                        return;
+                    }
+                } catch (e) {
+                    console.error('SOL fetch failed on ' + rpc + ':', e);
+                }
             }
         }
 
